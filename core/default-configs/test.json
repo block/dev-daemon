@@ -1,0 +1,11 @@
+{
+  "cronSchedule": null,
+  "enabled": "true",
+  "executeIn": "",
+  "id": "test",
+  "job": "test_script.sh",
+  "jobDirectory": "core/default-jobs",
+  "registryRoles": [
+    "dev"
+  ]
+}

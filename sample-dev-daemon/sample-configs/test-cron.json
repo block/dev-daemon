@@ -1,0 +1,11 @@
+{
+  "cronSchedule": "0 * * * * ?",
+  "enabled": "true",
+  "executeIn": "",
+  "id": "test-cron",
+  "job": "test.sh",
+  "jobDirectory": "sample-dev-daemon/sample-jobs",
+  "registryRoles": [
+    "dev"
+  ]
+}

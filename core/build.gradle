@@ -1,0 +1,78 @@
+plugins {
+    id 'org.jetbrains.kotlin.jvm'
+    id 'org.jlleitschuh.gradle.ktlint'
+    id 'org.jetbrains.kotlin.plugin.serialization'
+    id 'com.vanniktech.maven.publish'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+group = 'xyz.block.devdaemon'
+version = VERSION_NAME
+
+test {
+    useJUnitPlatform()
+}
+
+mavenPublishing {
+    publishToMavenCentral(true)
+    if (providers.gradleProperty("signingInMemoryKey").isPresent()) {
+        signAllPublications()
+    }
+
+    pom {
+        name = "DevDaemon"
+        description = "A background service responsible for executing and canceling long-running developer tasks."
+        inceptionYear = "2026"
+        url = "https://github.com/block/dev-daemon/"
+        licenses {
+            license {
+                name = "Apache 2.0"
+                url = "https://www.apache.org/licenses/LICENSE-2.0"
+                distribution = "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+        }
+        developers {
+            developer {
+                id.set("block")
+                name.set("Block Open Source")
+                email.set("opensource@block.xyz")
+            }
+        }
+        scm { scm ->
+            scm.url.set("https://github.com/block/dev-daemon/")
+            scm.connection.set("scm:git:git://github.com/block/dev-daemon.git")
+            scm.developerConnection.set("scm:git:ssh://git@github.com/block/dev-daemon.git")
+        }
+    }
+}
+
+dependencies {
+    api libs.ktor
+    implementation libs.ktor.tls
+    api libs.ktor.server.core
+    api libs.ktor.json
+    api libs.kotlin.bom
+    api libs.kotlin.serialization
+    api libs.coroutines
+    implementation libs.content.negotiation
+    api libs.koin
+    implementation libs.netty
+    api libs.log4j.api
+    implementation libs.logback
+    implementation libs.logback.classic
+    implementation libs.quartz.scheduler
+
+    testImplementation libs.coroutinesTest
+    testImplementation libs.kotlin.test
+    testImplementation libs.ktor.test
+    testImplementation libs.mockito
+    testImplementation libs.junit
+    testImplementation libs.turbine
+    testImplementation libs.koin.test
+    testImplementation libs.koin.test.junit
+}

@@ -1,0 +1,36 @@
+[versions]
+coroutines = "1.9.0"
+junit = "5.11.2"
+kotlin = "2.1.20"
+kotlinSerialization = "1.7.3"
+koin = "4.0.0"
+ktor = "3.0.0"
+log4j = "2.0.16"
+logback = "1.5.25"
+mockito = "5.4.0"
+quartzScheduler = "2.5.0"
+turbine = "1.2.0"
+
+[libraries]
+coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+coroutinesTest = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+junit = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+ktor = { module = "io.ktor:ktor-network", version.ref = "ktor" }
+ktor-test = { module = "io.ktor:ktor-server-test-host", version.ref = "ktor" }
+content-negotiation = { module = "io.ktor:ktor-server-content-negotiation", version.ref = "ktor" }
+ktor-server-core = { module = "io.ktor:ktor-server-core", version.ref = "ktor" }
+ktor-tls = { module = "io.ktor:ktor-network-tls", version.ref = "ktor" }
+kotlin-bom = { module = "org.jetbrains.kotlin:kotlin-bom", version.ref = "kotlin" }
+koin = { module = "io.insert-koin:koin-core", version.ref = "koin" }
+koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin" }
+koin-test-junit = { module = "io.insert-koin:koin-test-junit4", version.ref = "koin" }
+ktor-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+kotlin-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinSerialization" }
+log4j-api = { module = "org.slf4j:slf4j-api", version.ref = "log4j" }
+logback = { module = "ch.qos.logback:logback-core", version.ref = "logback" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+mockito = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockito" }
+netty = { module = "io.ktor:ktor-server-netty", version.ref = "ktor" }
+quartz-scheduler = { module = "org.quartz-scheduler:quartz", version.ref = "quartzScheduler" }
+turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }

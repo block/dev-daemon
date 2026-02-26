@@ -1,0 +1,11 @@
+{
+  "cronSchedule": "*/30 * * * * ?",
+  "enabled": "true",
+  "executeIn": "",
+  "id": "test-cron",
+  "job": "test_script.sh",
+  "jobDirectory": "core/default-jobs",
+  "registryRoles": [
+    "dev"
+  ]
+}

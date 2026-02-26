@@ -1,0 +1,66 @@
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '2.3.10'
+    id 'application'
+}
+
+group = 'xyz.block.sampledevdaemon'
+version = "1.0.0"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+application {
+    mainClass.set('com.block.devdaemon.sample.SampleDevDaemon')
+}
+
+dependencies {
+    implementation project(':core')
+}
+
+tasks.register('customJar', Jar) {
+    dependsOn classes
+    archiveBaseName = 'sample-dev-daemon'
+    archiveVersion = project.version
+    from sourceSets.main.output
+    // Add the dependencies as part of the JAR
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+
+    manifest {
+        attributes(
+                'Main-Class': 'com.block.devdaemon.sample.SampleDevDaemon'
+        )
+    }
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.register('packageNativeApp') {
+    dependsOn tasks.named('customJar')
+
+    doLast {
+        def jarTask = tasks.named('customJar').get()
+        def jarFile = jarTask.archiveFile.get().asFile
+        def jarDir = jarFile.parentFile
+        def outputDir = layout.buildDirectory.dir("jpackage").get().asFile
+        def appVersion = project.version.toString()
+
+        println "Packaging ${jarFile.name} from ${jarDir.absolutePath} to ${outputDir.absolutePath}"
+
+        exec {
+            commandLine 'jpackage',
+                    '--type', 'app-image',
+                    '--input', jarDir.absolutePath,
+                    '--dest', outputDir.absolutePath,
+                    '--name', 'SampleDevDaemon',
+                    '--app-version', appVersion,
+                    '--main-jar', jarFile.name,
+                    '--main-class', 'com.block.devdaemon.sample.SampleDevDaemon',
+                    '--java-options', '-XX:+IgnoreUnrecognizedVMOptions',
+                    '--java-options', '-XX:-MaxFDLimit',
+                    '--java-options', '--add-modules=jdk.zipfs'
+        }
+    }
+}
